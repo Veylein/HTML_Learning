@@ -92,12 +92,14 @@
         'style="display: none;"' hides this element by default using inline CSS.
         We will show this later with JavaScript after a successful login.
     -->
-    <div id="dashboard-screen" class="container" style="display: none;">
+    <div id="dashboard-screen" class="container-dashboard" style="display: none;">
         
         <!-- A header section for the dashboard -->
         <header class="dashboard-header">
             <h2 id="welcome-msg">Welcome back!</h2>
-            <button id="logout-btn" class="logout-btn">Log Out</button>
+            <div class="header-controls">
+                <button id="logout-btn" class="logout-btn">Log Out</button>
+            </div>
         </header>
 
         <!-- A progress bar container to visualize learning status -->
@@ -108,15 +110,43 @@
             <span id="progress-text">0%</span>
         </div>
 
-        <!-- The area where the actual lesson content will appear -->
-        <div id="lesson-area" class="lesson-card">
-            <!-- Content injected via JS -->
-        </div>
+        <!-- Main Workspace: Split into Lesson (Left) and Editor (Right) -->
+        <div class="workspace">
+            
+            <!-- Left Side: Lesson Content -->
+            <div class="lesson-column">
+                <div id="lesson-area" class="lesson-card">
+                    <!-- Content injected via JS -->
+                </div>
+                
+                <!-- Navigation using buttons -->
+                <div class="lesson-navigation">
+                    <button id="prev-btn" class="secondary-btn" disabled>Previous Lesson</button>
+                    <button id="next-btn" class="primary-btn">Next Lesson</button>
+                </div>
+            </div>
 
-        <!-- Navigation buttons for lessons -->
-        <div class="lesson-controls">
-            <button id="prev-btn" disabled>Previous Lesson</button>
-            <button id="next-btn">Next Lesson</button>
+            <!-- Right Side: Coding Playground -->
+            <div class="editor-column">
+                <div class="editor-header">
+                    <h3>Code Editor</h3>
+                    <button id="run-btn" class="run-btn">▶ Run Code</button>
+                    <!-- Small indicator to show code is valid or not could go here -->
+                </div>
+                
+                <!-- Where the user types their HTML -->
+                <textarea id="code-editor" spellcheck="false" placeholder="<!-- Time to code! Type your HTML here... -->"></textarea>
+                
+                <div class="preview-header">
+                    <h3>Live Output</h3>
+                </div>
+                
+                <!-- Where the code result is shown. Using iframe prevents styles from leaking. -->
+                <div class="preview-container">
+                    <iframe id="code-preview" title="Code Result"></iframe>
+                </div>
+            </div>
+
         </div>
 
     </div>

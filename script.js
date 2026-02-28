@@ -30,54 +30,217 @@ if (savedData) {
 }
 
 // -------------------------------------------------------------
-// LESSON CONTENT
+// LESSON CONTENT & CURRICULUM
 // -------------------------------------------------------------
 
 /* 
-   An Array of Objects representing our curriculum.
-   Each object has a title and HTML content to display.
+   Expanded curriculum with code challenges.
+   each lesson now has a 'defaultCode' property which we load into the editor.
 */
 const lessons = [
     {
-        title: "Lesson 1: The Skeleton",
+        title: "Lesson 1: The Bare Bones",
         content: `
-            <h3>Understanding HTML Structure</h3>
-            <p>Every HTML file starts with a basic structure. Think of it like a human body scheme.</p>
-            <div class="code-block">
-&lt;!DOCTYPE html&gt; <!-- Tells browser this is HTML5 -->
-&lt;html&gt;         <!-- The root of everything -->
-  &lt;head&gt;       <!-- Hidden info (metadata) -->
-  &lt;/head&gt;
-  &lt;body&gt;       <!-- Visible content -->
-  &lt;/body&gt;
-&lt;/html&gt;
-            </div>
-            <p><strong>Your Task:</strong> Memorize these 4 main tags!</p>
-        `
+            <h3>Every Website Needs a Skeleton</h3>
+            <p>Just like humans, websites have a skeleton. It's called HTML (HyperText Markup Language).</p>
+            <p>Every HTML file follows this strict structure:</p>
+            <ol>
+                <li><strong>&lt;!DOCTYPE html&gt;</strong>: Tells the computer "This is a website".</li>
+                <li><strong>&lt;html&gt;</strong>: The root container for everything.</li>
+                <li><strong>&lt;head&gt;</strong>: Invisible settings (like the title).</li>
+                <li><strong>&lt;body&gt;</strong>: Visible content (everything you see on screen).</li>
+            </ol>
+            <p><strong>👉 Challenge:</strong> Look at the code editor. It's missing the <code>body</code> tag! Add the body tag and type "Hello World" inside it, then click RUN.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Site</title>
+</head>
+
+<!-- Add the body tag below this line! -->
+
+</html>`
     },
     {
-        title: "Lesson 2: Heading & Paragraphs",
+        title: "Lesson 2: Headings & Hierarchy",
         content: `
-            <h3>Text Basics</h3>
-            <p>Headings range from h1 (largest) to h6. Paragraphs use the &lt;p&gt; tag.</p>
-            <div class="code-block">
-&lt;h1&gt;Main Title&lt;/h1&gt;
-&lt;h2&gt;Subtitle&lt;/h2&gt;
-&lt;p&gt;This is a normal paragraph of text.&lt;/p&gt;
-            </div>
-        `
+            <h3>Making Headlines</h3>
+            <p>Search engines love headings. They help organize your content.</p>
+            <ul>
+                <li><strong>&lt;h1&gt;</strong>: The Main Title (Use only once per page!)</li>
+                <li><strong>&lt;h2&gt;</strong>: Major section headings</li>
+                <li><strong>&lt;h6&gt;</strong>: The smallest heading</li>
+            </ul>
+            <p><strong>👉 Challenge:</strong> Convert the plain text in the editor into an <code>h1</code> and an <code>h2</code>.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    I should be a big H1 title!
+    
+    I should be a smaller H2 subtitle.
+
+</body>
+</html>`
     },
     {
-        title: "Lesson 3: Linking & Images",
+        title: "Lesson 3: The Almighty Paragraph",
         content: `
-            <h3>Connecting the Web</h3>
-            <p>The "a" tag (anchor) links to other pages. Valid images use the "img" tag.</p>
-            <div class="code-block">
-&lt;a href="https://google.com"&gt;Go to Google&lt;/a&gt;
-&lt;img src="image.jpg" alt="Description"&gt;
-            </div>
-            <p>Note: Images capture attention, but alt text is vital for accessibility.</p>
-        `
+            <h3>Writing Text</h3>
+            <p>You can't just type text anywhere. It needs to live inside a paragraph tag: <code>&lt;p&gt;</code>.</p>
+            <p>Browsers ignore extra spaces and new lines in your code unless you use tags.</p>
+            <p><strong>👉 Challenge:</strong> Wrap the song lyrics in the editor with <code>&lt;p&gt;</code> tags so they appear on separate lines.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    This is the first line of the song.
+    This is the second line (it should be below).
+    This is the third line.
+
+</body>
+</html>`
+    },
+    {
+        title: "Lesson 4: Links (The 'HT' in HTML)",
+        content: `
+            <h3>HyperText Means Links</h3>
+            <p>The web is a web because everything is connected. We connect pages using the Anchor tag: <code>&lt;a&gt;</code>.</p>
+            <p>Format: <code>&lt;a href="url"&gt;Click Me&lt;/a&gt;</code></p>
+            <ul>
+                <li><strong>href</strong>: "Hypertext Reference" (Where the link goes).</li>
+            </ul>
+            <p><strong>👉 Challenge:</strong> Create a link to "https://google.com" that says "Search Here".</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>Link Master</h1>
+    
+    <!-- Create your link below -->
+    
+
+</body>
+</html>`
+    },
+    {
+        title: "Lesson 5: Images",
+        content: `
+            <h3>A Picture paints 1000 words</h3>
+            <p>We use the <code>&lt;img&gt;</code> tag to show images. It's special because it doesn't have a closing tag! It's "self-closing".</p>
+            <p>Attributes needed:</p>
+            <ul>
+                <li><strong>src</strong>: Source (URL of the image).</li>
+                <li><strong>alt</strong>: Alternate text (For screen readers or if image fails).</li>
+            </ul>
+            <p><strong>👉 Challenge:</strong> Add an image using this URL: <code>https://placehold.co/200x200</code></p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>My Cool Image</h1>
+    
+    <!-- Add your image tag below -->
+    
+
+</body>
+</html>`
+    },
+    {
+        title: "Lesson 6: Lists",
+        content: `
+            <h3>Order vs Chaos</h3>
+            <p>HTML has two main types of lists:</p>
+            <ol>
+                <li><strong>&lt;ul&gt;</strong>: Unordered List (Bullet points)</li>
+                <li><strong>&lt;ol&gt;</strong>: Ordered List (Numbers 1, 2, 3...)</li>
+            </ol>
+            <p>Inside both, you use <strong>&lt;li&gt;</strong> (List Item) for the actual points.</p>
+            <p><strong>👉 Challenge:</strong> Create a bulleted list of your 3 favorite foods.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>My Favorite Foods</h1>
+    
+    <!-- Create an Unordered List (ul) here -->
+    
+
+</body>
+</html>`
+    },
+    {
+        title: "Lesson 7: Inputs & Buttons",
+        content: `
+            <h3>User Interaction</h3>
+            <p>Websites aren't just for reading. We want users to type stuff!</p>
+            <ul>
+                <li><code>&lt;input type="text"&gt;</code>: A text box.</li>
+                <li><code>&lt;button&gt;Click Me&lt;/button&gt;</code>: A clickable button.</li>
+            </ul>
+            <p><strong>👉 Challenge:</strong> Create a login form with a username input and a "Login" button.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>Login Page</h1>
+    
+    <label>Username:</label>
+    <!-- Add input here -->
+    
+    <!-- Add button here -->
+
+</body>
+</html>`
+    },
+    {
+        title: "Lesson 8: Inline CSS (Styling)",
+        content: `
+            <h3>Making it Pretty</h3>
+            <p>HTML is structure. CSS is style. You can write CSS directly inside an HTML tag using the <code>style</code> attribute.</p>
+            <p>Example: <code>&lt;p style="color: red;"&gt;</code></p>
+            <p><strong>👉 Challenge:</strong> Make the H1 title blue and the paragraph text 20px large.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>I am Blue</h1>
+    
+    <p>I am Big (20px)</p>
+
+</body>
+</html>`
+    },
+    {
+        title: "Final Project: Your Personal Page",
+        content: `
+            <h3>Put it all together!</h3>
+            <p>You've learned structure, text, links, images, lists, and basic style.</p>
+            <p><strong>👉 Final Challenge:</strong> Build a mini "About Me" page in the editor.</p>
+            <ul>
+                <li>A main heading with your name.</li>
+                <li>A photo (use a placeholder url).</li>
+                <li>A short bio paragraph.</li>
+                <li>A list of your hobbies.</li>
+            </ul>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<body>
+
+    <!-- Go wild! smooth sailing from here. -->
+    
+
+</body>
+</html>`
     }
 ];
 
@@ -104,10 +267,31 @@ const progressText = document.getElementById('progress-text');
 const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 
+// Editor Elements
+const codeEditor = document.getElementById('code-editor');
+const codePreview = document.getElementById('code-preview');
+const runBtn = document.getElementById('run-btn');
+
 
 // -------------------------------------------------------------
 // FUNCTIONS (Logic & Actions)
 // -------------------------------------------------------------
+
+/* 
+   Function to Run Code
+   Takes the text from the textarea and injects it into the iframe.
+*/
+function runCode() {
+    const code = codeEditor.value;
+    
+    // Access the document inside the iframe
+    const iframeDoc = codePreview.contentDocument || codePreview.contentWindow.document;
+    
+    // Open, write, and close the document to render HTML
+    iframeDoc.open();
+    iframeDoc.write(code);
+    iframeDoc.close();
+}
 
 /* 
    Function to Save Data
@@ -207,6 +391,10 @@ function loadLesson() {
             <div>${lesson.content}</div>
         `;
         
+        // Load the default code into the editor for this lesson
+        codeEditor.value = lesson.defaultCode;
+        runCode(); // Automatically run it so the preview matches
+
         // Disable 'Previous' button if on first lesson
         prevBtn.disabled = (currentStep === 0);
         
@@ -297,3 +485,13 @@ document.getElementById('logout-btn').addEventListener('click', () => {
 
 prevBtn.addEventListener('click', prevLesson);
 nextBtn.addEventListener('click', nextLesson);
+
+// When user clicks Run, execute the code
+runBtn.addEventListener('click', runCode);
+
+// Also run code when user presses Ctrl+Enter in the textarea (Pro feature!)
+codeEditor.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'Enter') {
+        runCode();
+    }
+});
