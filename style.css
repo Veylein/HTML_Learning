@@ -1,0 +1,158 @@
+/* 
+    This is the default styling for the entire website.
+    The * selector targets ALL elements on the page.
+    We reset margin and padding to ensure consistent spacing across different browsers.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Includes padding in width/height calculations. */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fallback font list */
+}
+
+/* 
+    Style for the HTML body element.
+    'display: flex' creates a flex container, centering content horizontally and vertically.
+    'min-height: 100vh' ensures the body takes up at least the full viewport height.
+*/
+body {
+    background-color: #f4f4f9; /* Light grey background */
+    color: #333; /* Dark grey text is easier to read than pure black */
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center; /* Vertically center */
+    min-height: 100vh;
+}
+
+/* 
+    The main container for content (Login & Dashboard).
+    Using 'max-width' makes it responsive on smaller screens.
+*/
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Subtle shadow for depth */
+    width: 100%;
+    max-width: 500px; /* Maximum width the container can grow */
+    text-align: center;
+}
+
+/* 
+    Typography styling.
+    'margin-bottom' adds space below the element.
+*/
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 
+    Form inputs styling (Username/Password).
+    'width: 100%' makes the input fill the parent container.
+*/
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s; /* Smooth transition for hover effect */
+}
+
+/* 
+    Pseudo-class ':focus' applies styles when the user clicks inside the input.
+    Changes border color to blue to indicate actvity.
+*/
+input:focus {
+    border-color: #3498db;
+    outline: none; /* Removes default browser outline */
+}
+
+/* 
+    Button styling.
+    'cursor: pointer' changes the mouse to a hand icon.
+*/
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    transition: background 0.3s;
+}
+
+/* Specific button styles */
+.primary-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #2980b9; /* Darker blue on hover */
+}
+
+.secondary-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: #c0392b; /* Darker red on hover */
+}
+
+/* 
+    Lesson card styling.
+    This is where the actual lesson content goes.
+*/
+.lesson-card {
+    background: #f8f9fa;
+    padding: 20px;
+    margin-top: 20px;
+    border-left: 5px solid #3498db; /* Blue accent line on left */
+    text-align: left; /* Align lesson text to the left */
+}
+
+/* Code block styling inside lessons */
+.code-block {
+    background: #2d3436;
+    color: #dfe6e9; /* Light grey text on dark background */
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', Courier, monospace; /* Monospaced font for code */
+    margin: 10px 0;
+    overflow-x: auto; /* Allows scrolling if code is too long */
+}
+
+/* 
+    Progress bar styling.
+    Targeting the HTML5 <progress> element.
+*/
+progress {
+    width: 100%;
+    height: 20px;
+    margin-top: 10px;
+}
+
+/* 
+    Utility class to hide elements completely.
+*/
+.hidden {
+    display: none !important;
+}
+
+/* 
+    Error message styling.
+*/
+.message {
+    margin-top: 15px;
+    color: #e74c3c;
+    font-weight: bold;
+}

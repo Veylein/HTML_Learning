@@ -1,0 +1,132 @@
+<!-- 
+    DOCTYPE html tells the browser that this is an HTML5 document. 
+    It's the very first line of code required for any modern website.
+-->
+<!DOCTYPE html>
+
+<!-- 
+    The <html> tag is the root element of the HTML page. 
+    'lang="en"' sets the language of the content to English, which helps search engines and screen readers.
+-->
+<html lang="en">
+
+<!-- 
+    The <head> section contains meta-information about the document like the title, 
+    character set, and links to external files (CSS, JS). 
+    Nothing in here is visible on the actual webpage itself.
+-->
+<head>
+    
+    <!-- 
+        Defines the character set to UTF-8, which includes almost all characters 
+        from all human languages. Essential for displaying text correctly.
+    -->
+    <meta charset="UTF-8">
+    
+    <!-- 
+        This meta tag ensures the website looks good on all devices (phones, tablets, desktops)
+        by setting the viewport width to the device's screen width.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 
+        The <title> tag sets the text that appears in the browser tab.
+    -->
+    <title>HTML MasterClass</title>
+    
+    <!-- 
+        Links our external CSS stylesheet to this HTML file so we can style the page.
+        'rel' stands for relationship (stylesheet), and 'href' is the link (style.css).
+    -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<!-- 
+    The <body> contains everything visible to the user: text, images, buttons, etc.
+-->
+<body>
+
+    <!-- 
+        This container holds the 'auth' (authentication) view.
+        We use ID="auth-screen" to easily find and manipulate this specific section with JavaScript.
+    -->
+    <div id="auth-screen" class="container">
+        
+        <!-- A main heading for the login screen -->
+        <h1>Welcome to HTML MasterClass</h1>
+        
+        <!-- A paragraph explaining what to do -->
+        <p>Login to continue your learning journey</p>
+
+        <!-- 
+            Input fields for user data. 
+            'type="text"' creates a single-line text box.
+            'placeholder' shows grey text inside the box before the user types.
+        -->
+        <div class="form-group">
+            <input type="text" id="username-input" placeholder="Username">
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="password-input" placeholder="Password">
+        </div>
+
+        <!-- 
+            Buttons to trigger actions.
+            The 'onclick' attribute is a specific HTML event attribute that runs JavaScript 
+            code when the element is clicked. However, we will attach these events in our JS file
+            to keep things cleaner.
+        -->
+        <div class="button-group">
+            <button id="login-btn" class="primary-btn">Log In</button>
+            <button id="signup-btn" class="secondary-btn">Sign Up</button>
+        </div>
+        
+        <!-- A specific area to show error messages (like 'User not found') -->
+        <p id="auth-message" class="message"></p>
+    </div>
+
+    <!-- 
+        The Dashboard screen.
+        'style="display: none;"' hides this element by default using inline CSS.
+        We will show this later with JavaScript after a successful login.
+    -->
+    <div id="dashboard-screen" class="container" style="display: none;">
+        
+        <!-- A header section for the dashboard -->
+        <header class="dashboard-header">
+            <h2 id="welcome-msg">Welcome back!</h2>
+            <button id="logout-btn" class="logout-btn">Log Out</button>
+        </header>
+
+        <!-- A progress bar container to visualize learning status -->
+        <div class="progress-container">
+            <label>Your Progress:</label>
+            <!-- HTML5 <progress> tag creates a native progress bar -->
+            <progress id="user-progress" value="0" max="100"></progress>
+            <span id="progress-text">0%</span>
+        </div>
+
+        <!-- The area where the actual lesson content will appear -->
+        <div id="lesson-area" class="lesson-card">
+            <!-- Content injected via JS -->
+        </div>
+
+        <!-- Navigation buttons for lessons -->
+        <div class="lesson-controls">
+            <button id="prev-btn" disabled>Previous Lesson</button>
+            <button id="next-btn">Next Lesson</button>
+        </div>
+
+    </div>
+
+    <!-- 
+        Links our external JavaScript file. 
+        It is placed at the end of the <body> so the HTML loads first 
+        before the script tries to run and manipulate it.
+    -->
+    <script src="script.js"></script>
+
+</body>
+</html>
