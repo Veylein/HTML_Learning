@@ -152,6 +152,18 @@
     </div>
 
     <!-- 
+        The "Course Complete" Modal
+        Hidden by default. Shows up when a course is finished.
+    -->
+    <div id="completion-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modal-title">🎉 Course Completed!</h2>
+            <p id="modal-text">You are now an HTML Master!</p>
+            <button id="next-course-btn" class="primary-btn">Start CSS Course ➔</button>
+        </div>
+    </div>
+
+    <!-- 
         Links our external JavaScript file. 
         It is placed at the end of the <body> so the HTML loads first 
         before the script tries to run and manipulate it.

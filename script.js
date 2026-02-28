@@ -34,12 +34,11 @@ if (savedData) {
 // -------------------------------------------------------------
 
 /* 
-   Expanded curriculum with code challenges.
-   each lesson now has a 'defaultCode' property which we load into the editor.
+   HTML CURRICULUM
 */
-const lessons = [
+const htmlLessons = [
     {
-        title: "Lesson 1: The Bare Bones",
+        title: "HTML Lesson 1: The Bare Bones",
         content: `
             <h3>Every Website Needs a Skeleton</h3>
             <p>Just like humans, websites have a skeleton. It's called HTML (HyperText Markup Language).</p>
@@ -63,7 +62,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 2: Headings & Hierarchy",
+        title: "HTML Lesson 2: Headings & Hierarchy",
         content: `
             <h3>Making Headlines</h3>
             <p>Search engines love headings. They help organize your content.</p>
@@ -86,7 +85,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 3: The Almighty Paragraph",
+        title: "HTML Lesson 3: The Almighty Paragraph",
         content: `
             <h3>Writing Text</h3>
             <p>You can't just type text anywhere. It needs to live inside a paragraph tag: <code>&lt;p&gt;</code>.</p>
@@ -105,7 +104,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 4: Links (The 'HT' in HTML)",
+        title: "HTML Lesson 4: Links (The 'HT' in HTML)",
         content: `
             <h3>HyperText Means Links</h3>
             <p>The web is a web because everything is connected. We connect pages using the Anchor tag: <code>&lt;a&gt;</code>.</p>
@@ -128,7 +127,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 5: Images",
+        title: "HTML Lesson 5: Images",
         content: `
             <h3>A Picture paints 1000 words</h3>
             <p>We use the <code>&lt;img&gt;</code> tag to show images. It's special because it doesn't have a closing tag! It's "self-closing".</p>
@@ -152,7 +151,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 6: Lists",
+        title: "HTML Lesson 6: Lists",
         content: `
             <h3>Order vs Chaos</h3>
             <p>HTML has two main types of lists:</p>
@@ -176,7 +175,7 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 7: Inputs & Buttons",
+        title: "HTML Lesson 7: Inputs & Buttons",
         content: `
             <h3>User Interaction</h3>
             <p>Websites aren't just for reading. We want users to type stuff!</p>
@@ -201,29 +200,10 @@ const lessons = [
 </html>`
     },
     {
-        title: "Lesson 8: Inline CSS (Styling)",
-        content: `
-            <h3>Making it Pretty</h3>
-            <p>HTML is structure. CSS is style. You can write CSS directly inside an HTML tag using the <code>style</code> attribute.</p>
-            <p>Example: <code>&lt;p style="color: red;"&gt;</code></p>
-            <p><strong>👉 Challenge:</strong> Make the H1 title blue and the paragraph text 20px large.</p>
-        `,
-        defaultCode: `<!DOCTYPE html>
-<html>
-<body>
-
-    <h1>I am Blue</h1>
-    
-    <p>I am Big (20px)</p>
-
-</body>
-</html>`
-    },
-    {
-        title: "Final Project: Your Personal Page",
+        title: "HTML Final Project: Your Personal Page",
         content: `
             <h3>Put it all together!</h3>
-            <p>You've learned structure, text, links, images, lists, and basic style.</p>
+            <p>You've learned structure, text, links, images, lists, and basic interactions.</p>
             <p><strong>👉 Final Challenge:</strong> Build a mini "About Me" page in the editor.</p>
             <ul>
                 <li>A main heading with your name.</li>
@@ -231,6 +211,7 @@ const lessons = [
                 <li>A short bio paragraph.</li>
                 <li>A list of your hobbies.</li>
             </ul>
+            <p>Once you finish this, you are ready for CSS!</p>
         `,
         defaultCode: `<!DOCTYPE html>
 <html>
@@ -238,6 +219,127 @@ const lessons = [
 
     <!-- Go wild! smooth sailing from here. -->
     
+
+</body>
+</html>`
+    }
+];
+
+/* 
+   CSS CURRICULUM
+   Loaded after HTML is finished.
+*/
+const cssLessons = [
+    {
+        title: "CSS Lesson 1: What is CSS?",
+        content: `
+            <h3>Making things Beautiful</h3>
+            <p>HTML is the skeleton. <strong>CSS (Cascading Style Sheets)</strong> is the skin and clothes.</p>
+            <p>We select elements and apply style rules to them.</p>
+            <p>In this course, we will use the <code>&lt;style&gt;</code> tag inside the <code>&lt;head&gt;</code> to write our CSS.</p>
+            <p><strong>👉 Challenge:</strong> Look at the code. The <code>h1</code> is selected and colored red. Change the color to <code>blue</code> and run it.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* This is CSS */
+h1 {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+    <h1>Make me Blue!</h1>
+
+</body>
+</html>`
+    },
+    {
+        title: "CSS Lesson 2: Selecting by ID",
+        content: `
+            <h3>Being Specific</h3>
+            <p>Sometimes you only want to style ONE specific element, not all of them.</p>
+            <p>We use an <strong>ID</strong> for this. In CSS, we select IDs with a hash symbol (<code>#</code>).</p>
+            <div class="code-block">#my-id { color: green; }</div>
+            <p><strong>👉 Challenge:</strong> There is a paragraph with <code>id="special"</code>. Write a CSS rule to make its background color yellow.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* Add your CSS rule for #special here */
+
+
+</style>
+</head>
+<body>
+
+    <p>I am normal.</p>
+    <p id="special">I am special! Make my background yellow.</p>
+    <p>I am normal too.</p>
+
+</body>
+</html>`
+    },
+    {
+        title: "CSS Lesson 3: Classes",
+        content: `
+            <h3>The Power of Classes</h3>
+            <p>If you want to style a GROUP of elements, use a <strong>class</strong>.</p>
+            <p>In CSS, we select classes with a dot (<code>.</code>).</p>
+            <div class="code-block">.highlight { font-weight: bold; }</div>
+            <p><strong>👉 Challenge:</strong> Select the class <code>.card</code> and give it a border: <code>1px solid black</code>.</p>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* Style the .card class below */
+
+
+</style>
+</head>
+<body>
+
+    <div class="card">I am card 1</div>
+    <div class="card">I am card 2</div>
+
+</body>
+</html>`
+    },
+    {
+        title: "CSS Final: The Box Model",
+        content: `
+            <h3>Everything is a Box</h3>
+            <p>In CSS, every element is a box. It has:</p>
+            <ul>
+                <li><strong>Padding</strong>: Space INSIDE the box.</li>
+                <li><strong>Border</strong>: The edge of the box.</li>
+                <li><strong>Margin</strong>: Space OUTSIDE the box.</li>
+            </ul>
+            <p><strong>👉 Final Challenge:</strong> Make the <code>div</code> look like a button.</p>
+            <ul>
+                <li>Background color: blue</li>
+                <li>Text color: white</li>
+                <li>Padding: 10px</li>
+            </ul>
+        `,
+        defaultCode: `<!DOCTYPE html>
+<html>
+<head>
+<style>
+div {
+    display: inline-block;
+    /* Add your styles here */
+    
+}
+</style>
+</head>
+<body>
+
+    <div>Make me a button</div>
 
 </body>
 </html>`
@@ -291,6 +393,13 @@ function runCode() {
     iframeDoc.open();
     iframeDoc.write(code);
     iframeDoc.close();
+}
+
+/* 
+   Function to Save Data
+*/
+function saveToStorage() {
+    localStorage.setItem('htmlMasterClass_users', JSON.stringify(mockDatabase.users));
 }
 
 /* 

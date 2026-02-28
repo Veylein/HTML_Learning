@@ -257,6 +257,45 @@ button {
 }
 
 /* 
+    Modal for Course Completion
+    Overlay that covers the whole screen
+*/
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7); /* Semi-transparent black */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The actual white box inside the modal */
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 450px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: popIn 0.3s ease-out;
+}
+
+.modal-content h2 {
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 
     Progress bar styling.
     Targeting the HTML5 <progress> element.
 */
